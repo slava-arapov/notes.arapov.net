@@ -35,7 +35,7 @@ for (const path of legacy) {
   assert.match(source, /name="generator" content="Quartz"/, path)
   assert(source.includes(`rel="canonical" href="${canonical}"`), `Wrong canonical URL in ${path}`)
   assert(sitemap.includes(`<loc>${canonical}</loc>`), `Missing canonical URL for ${path} in the sitemap`)
-  assert(source.includes("Редактировать на GitHub"), `Missing edit link in ${path}`)
+  assert.match(source, /href="https:\/\/github\.com\/slava-arapov\/notes\.arapov\.net\/edit\/main\/content\/[^"]+">Редактировать на GitHub/, `Wrong edit link in ${path}`)
 
   const old = page(`ru/${path}`).source
   assert(old.includes(`rel="canonical" href="${canonical}"`), `Wrong canonical URL in ru/${path}`)

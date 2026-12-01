@@ -9,14 +9,14 @@ This is the source for my personal notes website, [notes.arapov.net](https://not
 Use Git, Node.js 24 LTS, and npm 10.9.2 or later.
 
 1. Clone the repository and run `npm ci`.
-2. Run `npm run docs:dev` and open http://localhost:8080. Quartz watches changes to notes under `docs/`.
+2. Run `npm run docs:dev` and open http://localhost:8080. Quartz watches changes to notes under `content/`.
 3. Run `npm run docs:build` for a production build in `dist/site/`, then run `npm run docs:verify` to check the published paths and internal links.
 
 The first run in each mode downloads the pinned Quartz release into `.cache/` and installs its dependencies from the upstream npm lockfile. Development previews use `dist/preview/`. Project settings live in `quartz/quartz.config.yaml` and `quartz/site/`. Restart the development server after editing those settings.
 
 ## Site URLs
 
-The Russian site is served from `/`. Note canonical URLs omit `.html`. Existing `.html` and directory URLs still work, and the previous `/ru/` URLs redirect with their query strings and fragments on GitHub Pages. Quartz generates heading IDs. Notes live in `docs/`, static files in `quartz/public/`, and the English archive in `archive/english/`.
+The Russian site is served from `/`. Note canonical URLs omit `.html`. Existing `.html` and directory URLs still work, and the previous `/ru/` URLs redirect with their query strings and fragments on GitHub Pages. Quartz generates heading IDs. Notes live in `content/`, static files in `quartz/public/`, and the English archive in `archive/english/`.
 
 The published VuePress routes are recorded in `quartz/site/legacy-urls.json`. For URL compatibility checks, use `npm run docs:verify` or serve the production artifact. The Quartz development server can strip query strings when it redirects `.html` URLs.
 

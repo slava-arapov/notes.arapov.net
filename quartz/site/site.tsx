@@ -14,15 +14,19 @@ const dateFormat = new Intl.DateTimeFormat("ru-RU", { dateStyle: "medium", timeZ
 const migrationCommit = execFileSync("git", [
   "log", "--diff-filter=A", "-1", "--format=%H", "--", "quartz/site/legacy-urls.json",
 ], { cwd: root, encoding: "utf8" }).trim()
+const contentMoveCommit = execFileSync("git", [
+  "log", "--no-renames", "--diff-filter=A", "-1", "--format=%H", "--", "content/index.md",
+], { cwd: root, encoding: "utf8" }).trim()
 
 export const PageHistory: QuartzComponent = ({ fileData }) => {
   if (!fileData.relativePath) return null
-  const path = `docs/${fileData.relativePath}`
+  const path = `content/${fileData.relativePath}`
   let details = history.get(path)
   if (!details) {
-    const entries = execFileSync("git", ["log", "--format=%H%x09%at%x09%aN", "--", path], {
-      cwd: root, encoding: "utf8",
-    }).trim().split("\n").filter(Boolean).map((line) => line.trimEnd().split("\t"))
+    const entries = execFileSync("git", [
+      "log", "--format=%H%x09%at%x09%aN", "--", path, `docs/${fileData.relativePath}`,
+    ], { cwd: root, encoding: "utf8" }).trim().split("\n").filter(Boolean).map((line) => line.trimEnd().split("\t"))
+      .filter(([commit]) => commit !== contentMoveCommit)
     const authors = [...new Set(entries.map(([, , author]) => author).filter(Boolean))]
     const updatedAt = entries.find(([commit]) => commit !== migrationCommit)?.[1]
     details = { date: updatedAt && new Date(Number(updatedAt) * 1000).toISOString(), authors }

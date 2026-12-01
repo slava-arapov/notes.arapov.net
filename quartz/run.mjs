@@ -45,5 +45,5 @@ cpSync(join(site, "quartz.config.yaml"), join(engine, "quartz.config.yaml"))
 const output = join(root, "dist", preview ? "preview" : "site")
 execFileSync(process.execPath, [
   join(engine, "quartz", "bootstrap-cli.mjs"), "build",
-  "--directory", join(root, "docs"), "--output", output, ...args,
+  "--directory", join(root, "content"), "--output", output, ...args,
 ], { cwd: engine, env: { ...process.env, GARDEN_ROOT: root }, stdio: "inherit" })
