@@ -2,11 +2,15 @@
   "name": "notes.arapov.net",
   "version": "1.0.0",
   "description": "Notes and knowledge base",
-  "main": "index.js",
+  "private": true,
+  "engines": {
+    "node": "24.x",
+    "npm": ">=10.9.2"
+  },
   "scripts": {
-    "docs:dev": "vuepress dev docs",
-    "docs:build": "vuepress build docs",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "docs:dev": "node quartz/run.mjs --serve",
+    "docs:build": "node quartz/run.mjs",
+    "docs:verify": "node quartz/verify.mjs"
   },
   "repository": {
     "type": "git",
@@ -17,13 +21,5 @@
   "bugs": {
     "url": "https://github.com/slava-arapov/notes.arapov.net/issues"
   },
-  "homepage": "https://github.com/slava-arapov/notes.arapov.net#readme",
-  "devDependencies": {
-    "@vuepress/plugin-docsearch": "^2.0.0-beta.49",
-    "@vuepress/plugin-shiki": "^2.0.0-beta.49",
-    "vuepress": "^2.0.0-beta.49"
-  },
-  "dependencies": {
-    "markdown-it-task-lists": "^2.1.1"
-  }
+  "homepage": "https://github.com/slava-arapov/notes.arapov.net#readme"
 }

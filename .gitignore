@@ -1,9 +1,7 @@
-# VuePress files
+# Local build files
 .temp
 .cache
-docs/.vuepress/.temp/
-docs/.vuepress/.cache/
-docs/.vuepress/dist/
+.obsidian/
 
 # IDE
 .idea

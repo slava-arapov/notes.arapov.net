@@ -8,13 +8,13 @@
       "name": "docs:dev",
       "type": "node-terminal",
       "request": "launch",
-      "command": "pnpm docs:dev"
+      "command": "npm run docs:dev"
     },
     {
       "name": "docs:build",
       "type": "node-terminal",
       "request": "launch",
-      "command": "pnpm docs:build"
+      "command": "npm run docs:build"
     }
   ]
 }

@@ -1,0 +1,92 @@
+configuration:
+  pageTitle: Заметки Вячеслава Арапова
+  pageTitleSuffix: " | Заметки Вячеслава Арапова"
+  locale: ru-RU
+  baseUrl: notes.arapov.net
+  enableSPA: true
+  enablePopovers: true
+  ignorePatterns:
+    - "designs/**"
+    - "**/.*"
+    - "**/.*/**"
+    - "**/node_modules/**"
+  theme:
+    fontOrigin: local
+    cdnCaching: false
+    typography:
+      header: system-ui
+      body: system-ui
+      code: monospace
+    colors:
+      lightMode:
+        light: "#faf8f8"
+        lightgray: "#e5e5e5"
+        gray: "#767676"
+        darkgray: "#373734"
+        dark: "#222222"
+        secondary: "#28574e"
+        tertiary: "#42796c"
+        highlight: "rgba(66, 121, 108, 0.15)"
+        textHighlight: "#fff0a8"
+      darkMode:
+        light: "#191c1b"
+        lightgray: "#343d39"
+        gray: "#a2aaa5"
+        darkgray: "#d4dcd8"
+        dark: "#edf3ef"
+        secondary: "#9bd5bf"
+        tertiary: "#83b8a2"
+        highlight: "rgba(131, 184, 162, 0.15)"
+        textHighlight: "#574724"
+  links:
+    markdownLinkResolution: absolute
+  contentIndex:
+    enableSiteMap: true
+    enableRSS: true
+  fonts:
+    fontOrigin: local
+plugins:
+  - source: "@quartz-community/github-flavored-markdown"
+    enabled: true
+    order: 30
+  - source: "@quartz-community/obsidian-flavored-markdown"
+    enabled: true
+    order: 40
+    options:
+      enableCheckbox: true
+  - source: "@quartz-community/syntax-highlighting"
+    enabled: true
+    options:
+      theme:
+        light: github-light
+        dark: github-dark
+  - source: "@quartz-community/table-of-contents"
+    enabled: true
+    layout: { position: right, priority: 30 }
+  - source: "@quartz-community/description"
+    enabled: true
+  - source: "@quartz-community/content-page"
+    enabled: true
+  - source: "@quartz-community/folder-page"
+    enabled: true
+  - source: "@quartz-community/tag-page"
+    enabled: true
+  - source: "@quartz-community/page-title"
+    enabled: true
+    layout: { position: left, priority: 10 }
+  - source: "@quartz-community/search"
+    enabled: true
+    layout: { position: left, priority: 20, group: toolbar, groupOptions: { grow: true } }
+  - source: "@quartz-community/darkmode"
+    enabled: true
+    layout: { position: left, priority: 30, group: toolbar }
+  - source: "@quartz-community/graph"
+    enabled: true
+    layout: { position: right, priority: 10 }
+  - source: "@quartz-community/backlinks"
+    enabled: true
+    layout: { position: right, priority: 50 }
+  - source: "@quartz-community/breadcrumbs"
+    enabled: true
+    options: { rootName: Заметки }
+    layout: { position: beforeBody, priority: 5, condition: not-index }
